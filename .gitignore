@@ -1,0 +1,15 @@
+# Spring Boot sensitive configuration
+**/src/main/resources/application.properties
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+*.iml
+
+# Build files
+target/
+build/
