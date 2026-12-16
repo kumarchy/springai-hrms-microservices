@@ -15,8 +15,6 @@ This is an ongoing project. Three of the five planned services are built so far.
 - Design principles
 - Getting started
 - Example requests
-- Roadmap
-- Disclaimer
 
 ## Project status
 
@@ -139,3 +137,37 @@ Secrets and environment-specific values are passed as environment variables, whi
 | `POLICY_SERVICE_API_KEY` | Optional internal API key between HR Assistant and Policy RAG |
 
 > **Note:** Never commit actual API keys, database passwords, or JWT secrets to GitHub. Configure them through environment variables.
+
+## Docker
+Each service is intended to run as its own container, configured through environment variables:
+```bash
+docker run -d --name hr-assistant --env-file app.env -p 8080:8080 <your-dockerhub-user>/hr-assistant:latest
+```
+The target deployment is AWS (EC2 or containers, with PostgreSQL on RDS and pgvector enabled). A Docker Compose file for the whole platform is planned.
+
+### Example requests
+**Log in**
+```bash
+curl -X POST http://localhost:8080/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"employee@example.com","password":"your-password"}'
+```
+
+**Chat with the HR assistant**
+```bash
+curl -X POST http://localhost:8080/api/employee/chat \
+  -H "Authorization: Bearer <token>" \
+  -H "Content-Type: application/json" \
+  -d '{"message":"How many annual leave days do I have left?","conversationId":"chat-1"}'
+```
+Example questions: "Who is my manager?", "Apply for 2 days of annual leave next Monday", "What is the notice period for resignation?" (policy search), and, as a manager, "Show my team" or "Any pending leave requests?"
+
+**Screen a resume**
+```bash
+curl -X POST http://localhost:8082/api/screening/jobs/<jobId>/applications \
+  -H "Authorization: Bearer <hr-admin-token>" \
+  -F "file=@resume.pdf" \
+  -F "candidateName=Jane Doe" \
+  -F "candidateEmail=jane@example.com"
+```
+Ports and paths above are examples. Use the ones from your own configuration.
