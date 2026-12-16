@@ -28,7 +28,7 @@ This is an ongoing project. Three of the five planned services are built so far.
 | – | **Discovery Server (Eureka)** | ![Built](https://img.shields.io/badge/Status-Built-success) | Service registry used by the services to find each other. |
 
 ## Architecture
-
+![image](https://github.com/kumarchy/fitness-microservice/blob/main/system%20Architecture.png)
 Each service owns its own data and can be deployed, scaled and changed on its own. The HR Assistant finds the Policy RAG service through Eureka and calls it over HTTP from inside an AI tool.
 
 ## Tech stack
